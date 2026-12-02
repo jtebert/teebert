@@ -1,0 +1,281 @@
+:root {
+  --teal: #0fc5be;
+  --bg: #10171a;
+  /* Partly opaque: the grid shows through boxes, but more faintly than outside them. */
+  --panel: rgb(16 30 33 / 0.5);
+  --ink: #eef5f5;
+  --dim: #9db0b3;
+  --line: rgb(238 245 245 / 0.16);
+  --teal-line: rgb(15 197 190 / 0.35);
+  --sans: 'Montserrat', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Blueprint grid: major lines every 120px, minor every 24px. */
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgb(15 197 190 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 197 190 / 0.08) 1px, transparent 1px),
+    linear-gradient(rgb(15 197 190 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 197 190 / 0.03) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: center top;
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+/* Paper grain */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a { color: var(--teal); }
+a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+/*
+ * Content edges sit on the background grid. The grid is centered, so that needs a width of
+ * 24px plus a multiple of 48px (1080px is one). The first line is a fallback for old browsers.
+ */
+.wrap {
+  width: min(1080px, 100% - 2.5rem);
+  width: min(1080px, round(down, 100% - 48px, 48px) + 24px);
+  margin-inline: auto;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.accent { color: var(--teal); }
+
+h1, h2, h3 { line-height: 1.12; margin: 0 0 1rem; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); font-weight: 800; letter-spacing: -0.035em; }
+h1 span { color: var(--teal); white-space: nowrap; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+h2 .label { display: block; margin-bottom: 0.4rem; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+
+section { padding-block: 72px; }
+
+/* Frosted panels: blurs the grid behind them. */
+.spec, .contact { -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); }
+
+/* Boxes overhang by 1px so their right and bottom borders land on grid lines. */
+.spec, .card, .contact { margin: 0 -1px -1px 0; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  align-content: center;
+  justify-content: space-between;
+  /* One major grid square. The rule is a shadow so it covers the grid line without adding height. */
+  min-height: 120px;
+  box-shadow: 0 1px 0 var(--teal-line);
+}
+.brand { display: flex; align-items: center; gap: 18px; text-decoration: none; text-transform: uppercase; }
+.brand svg { display: block; width: 87.3px; height: 72px; fill: var(--teal); }
+.brand-name, .brand-sub { display: block; white-space: nowrap; }
+.brand-name { color: var(--ink); font-size: 40px; font-weight: 800; line-height: 42px; }
+/* The wide spacing makes this line as wide as the name above it. */
+.brand-sub { color: var(--teal); font: 500 16px/22px var(--mono); letter-spacing: 0.67em; margin-right: -0.67em; }
+nav { display: flex; gap: 1.5rem; }
+nav a {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+nav a { padding-block: 0.35rem; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--teal); }
+nav a[aria-current] { color: var(--teal); border-bottom-color: var(--teal); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-block: 72px;
+}
+.lede { font-size: 1.15rem; color: var(--dim); max-width: 34rem; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.button {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid var(--teal-line);
+}
+.button:hover { border-color: var(--teal); }
+.button.primary { background: var(--teal); border-color: var(--teal); color: var(--bg); }
+.button.primary:hover { filter: brightness(1.12); }
+
+.drawing { margin: 0; text-align: center; }
+.drawing svg { display: block; width: 100%; height: auto; overflow: visible; }
+.drawing .guides, .drawing .dimensions { fill: none; stroke-width: 1px; }
+.drawing .guides { stroke: var(--line); stroke-dasharray: 3 4; }
+.drawing .dimensions { stroke: var(--dim); }
+.drawing .points { fill: var(--dim); }
+.drawing .guides *, .drawing .dimensions * { vector-effect: non-scaling-stroke; }
+.drawing text { fill: var(--dim); font: 500 0.27px var(--mono); letter-spacing: 0.03px; }
+.drawing .trex {
+  fill: rgb(15 197 190 / 0.9);
+  stroke: var(--teal);
+  stroke-width: 0.035;
+  stroke-dasharray: 1;
+  animation: trace 2.4s ease-in-out both;
+}
+@keyframes trace {
+  0% { stroke-dashoffset: 1; fill-opacity: 0; }
+  65% { fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
+}
+
+/*
+ * Spec tables: every rule falls on a grid line. The title and each row are 48px, and a wrapped
+ * line adds exactly one square. Lines are inset shadows rather than borders, because at display
+ * scales such as 150% a 1px border takes up less than 1px and the rows drift off the grid.
+ */
+.spec { box-shadow: inset 0 0 0 1px var(--teal-line); background: var(--panel); padding: 0 1.5rem 1px; }
+.spec > .label { margin: 0; padding-block: 12px; line-height: 24px; color: var(--teal); }
+.spec dl { margin: 0; font-family: var(--mono); font-size: 0.82rem; line-height: 24px; }
+.spec dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 12px;
+  box-shadow: inset 0 1px 0 var(--line);
+}
+.spec dt { color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; }
+.spec dd { margin: 0; text-align: right; }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px; }
+.card {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 1.5rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: var(--teal-line); transform: translateY(-3px); }
+.card.featured { grid-column: 1 / -1; border-color: var(--teal-line); }
+/* Corner registration mark */
+.card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--teal);
+  border-left: 2px solid var(--teal);
+}
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; color: var(--teal); margin-bottom: 1.25rem; }
+.card p { color: var(--dim); margin-top: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.tags li { font-family: var(--mono); font-size: 0.7rem; border: 1px solid var(--teal-line); padding: 0.2rem 0.6rem; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 72px;
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
+  counter-reset: step;
+}
+.steps li { counter-increment: step; border-top: 1px solid var(--teal-line); padding-top: 1rem; }
+.steps li::before { content: 'STEP ' counter(step, decimal-leading-zero); font: 500 0.72rem var(--mono); letter-spacing: 0.14em; color: var(--teal); }
+.steps h3 { margin: 0.5rem 0; }
+.steps p { margin: 0; color: var(--dim); font-size: 0.92rem; }
+
+.contact { text-align: center; border: 1px solid var(--teal-line); background: var(--panel); padding: 72px 1.5rem; margin-block: 0 71px; }
+.contact-address {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: clamp(1.1rem, 4vw, 1.9rem);
+  font-weight: 700;
+  margin-block: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+/* Title and text on the left, a figure in the same column as the About sidebar. */
+.page-intro { display: grid; grid-template-columns: 1fr 408px; gap: 48px; align-items: start; padding-bottom: 24px; }
+
+.diagram { margin: 0 -1px 0 0; text-align: center; }
+.diagram svg { display: block; width: 100%; max-width: 409px; height: auto; margin-bottom: 23px; }
+.diagram .block { fill: var(--bg); stroke: var(--dim); }
+.diagram .block.main { stroke: var(--teal); }
+.diagram .wires { fill: none; stroke: var(--dim); }
+.diagram .flow { stroke-dasharray: 4 4; animation: flow 1.2s linear infinite; }
+.diagram .arrows { fill: var(--dim); }
+.diagram .mark { fill: var(--teal); }
+.diagram .mark-line { fill: none; stroke: var(--teal); stroke-width: 1.4; }
+.diagram text { fill: var(--ink); font: 500 11px var(--mono); letter-spacing: 0.12em; text-anchor: middle; }
+.diagram text.small { font-size: 10px; letter-spacing: 0.04em; }
+@keyframes flow { to { stroke-dashoffset: -8; } }
+.split { display: grid; grid-template-columns: 1fr 408px; gap: 48px; align-items: start; }
+.stack { display: grid; gap: 24px; }
+.prose h3 { color: var(--teal); }
+.prose p { margin: 0 0 2rem; color: var(--dim); }
+
+.site-footer { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; padding-block: 2rem; border-top: 1px solid var(--teal-line); }
+
+.rise > * { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.rise > :nth-child(2) { animation-delay: 0.08s; }
+.rise > :nth-child(3) { animation-delay: 0.16s; }
+.rise > :nth-child(4) { animation-delay: 0.24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+@media (max-width: 1127px) {
+  .steps { grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
+}
+
+@media (max-width: 900px) {
+  .page-intro { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 800px) {
+  .hero, .split { grid-template-columns: 1fr; }
+  .hero { padding-block: 48px; }
+  .cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .brand { gap: 14px; }
+  .brand svg { width: 67.9px; height: 56px; }
+  .brand-name { font-size: 30px; line-height: 32px; }
+  .brand-sub { font-size: 12px; line-height: 18px; }
+}
+
+@media (max-width: 480px) {
+  .steps { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise > *, .drawing .trex, .diagram .flow { animation: none; }
+  .card { transition: none; }
+}

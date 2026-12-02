@@ -1,0 +1,28 @@
+---
+import { trexPath } from '../assets/trex-path';
+---
+
+<figure class="drawing">
+  <svg viewBox="-2.2 -1.8 14 12.4" role="img" aria-label="Technical drawing of the Teebert Industries T-rex">
+    <g class="guides">
+      <path d="M0 -1.4V9.4 M9.7 -1.4V9.4 M-1.8 0H11.2 M-1.8 8H11.2" />
+      <circle cx="4.85" cy="4" r="5.1" />
+    </g>
+    <path class="trex" pathLength="1" d={trexPath} />
+    <g class="dimensions">
+      <path d="M0 9H9.7 M0 8.75v.5 M9.7 8.75v.5 M10.8 0V8 M10.55 0h.5 M10.55 8h.5" />
+      <path d="M6.5 .45L5.2 -.9H2.4" />
+      <path d="M8.86 1.27L9.6 -.9H11.75" />
+    </g>
+    <!-- Dots where the leader lines meet the eye (A) and a tooth (B) -->
+    <g class="points">
+      <circle cx="6.5" cy="0.45" r="0.07" />
+      <circle cx="8.86" cy="1.27" r="0.07" />
+    </g>
+    <text x="4.85" y="9.75" text-anchor="middle">WIDTH: ONE DINOSAUR</text>
+    <text x="11.4" y="4" text-anchor="middle" transform="rotate(90 11.4 4)">HEIGHT: ALSO A DINOSAUR</text>
+    <text x="2.4" y="-1.1">DETAIL A: SENSOR</text>
+    <text x="11.75" y="-1.1" text-anchor="end">DETAIL B: TEETH</text>
+  </svg>
+  <figcaption class="label">Fig. 1 · Teebert <i>T. rex</i> · Not to scale</figcaption>
+</figure>

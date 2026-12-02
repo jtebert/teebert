@@ -1,0 +1,64 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Brand from '../components/Brand.astro';
+import GridSnap from '../components/GridSnap.astro';
+import '../styles/global.css';
+import { site } from '../site';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const path = Astro.url.pathname;
+const pages = [
+  ['/', 'Home'],
+  ['/about/', 'About'],
+  ['/contact/', 'Contact'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10171a" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@400;500;600;800&display=swap"
+    />
+    <!-- Swaps pages in place instead of doing a full reload -->
+    <ClientRouter />
+  </head>
+  <body>
+    <header class="wrap site-header">
+      <Brand />
+      <nav>
+        {pages.map(([href, label]) => (
+          <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="wrap site-footer label">
+      <span>&copy; {new Date().getFullYear()} {site.name}</span>
+      <span>The Teebert <i>T. rex</i> holds no engineering credentials</span>
+    </footer>
+    <GridSnap />
+  </body>
+</html>

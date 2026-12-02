@@ -1,0 +1,20 @@
+---
+// The address is assembled in the browser so simple scrapers don't pick it up.
+import { site } from '../site';
+const { class: className = '' } = Astro.props;
+---
+
+<a class:list={['email', className]} data-user={site.emailUser} data-domain={site.emailDomain}>
+  {site.emailUser} [at] {site.emailDomain}
+</a>
+
+<script>
+  // astro:page-load fires on the first load and after every in-place page swap.
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLAnchorElement>('a.email').forEach((link) => {
+      const address = `${link.dataset.user}@${link.dataset.domain}`;
+      link.href = `mailto:${address}`;
+      link.textContent = address;
+    });
+  });
+</script>

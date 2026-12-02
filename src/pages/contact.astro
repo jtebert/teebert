@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactDiagram from '../components/ContactDiagram.astro';
+import Email from '../components/Email.astro';
+---
+
+<Base title="Contact" description="How to contact Teebert Industries.">
+  <section class="page-intro rise" data-snap>
+    <div>
+      <p class="label accent">Contact</p>
+      <h1>Get in <span>touch.</span></h1>
+      <p class="lede">For questions about our work, or anything else, send us an email.</p>
+    </div>
+    <ContactDiagram />
+  </section>
+
+  <section class="contact">
+    <p class="label accent">Email</p>
+    <Email class="contact-address" />
+    <p class="label">All messages are read by an actual human</p>
+  </section>
+</Base>

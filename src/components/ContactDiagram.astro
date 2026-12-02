@@ -1,0 +1,25 @@
+---
+// Signal path from the visitor to us and back.
+// Coordinates are pixels, with block edges on the 24px grid.
+import { trexPath } from '../assets/trex-path';
+---
+
+<figure class="diagram">
+  <svg viewBox="-0.5 -0.5 409 241" role="img" aria-label="Signal path diagram: your message travels to us, and a reply comes back">
+    <g class="wires">
+      <path d="M96 96H162 M240 96H306" />
+      <path class="flow" d="M360 144V192H48V150" />
+    </g>
+    <path class="arrows" d="M168 96l-8-4v8z M312 96l-8-4v8z M48 144l-4 8h8z" />
+    <rect class="block" x="0" y="48" width="96" height="96" />
+    <text x="48" y="100">YOU</text>
+    <rect class="block main" x="168" y="72" width="72" height="48" />
+    <path class="mark-line" d="M186 84h36v24h-36z M186 84l18 14 18-14" />
+    <rect class="block main" x="312" y="48" width="96" height="96" />
+    <path class="mark" transform="translate(331 64) scale(6)" d={trexPath} />
+    <text x="360" y="130">US</text>
+    <text x="204" y="56">MESSAGE</text>
+    <text x="204" y="214">REPLY</text>
+  </svg>
+  <figcaption class="label">Fig. 3 · Signal path</figcaption>
+</figure>

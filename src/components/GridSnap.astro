@@ -1,0 +1,27 @@
+---
+// Text wraps differently at every width, so block heights are rounded up to the grid here.
+// Widths and spacing are handled in global.css.
+---
+
+<script>
+  const CELL = 24; // minor grid square, as in global.css
+
+  function snap() {
+    const elements = [...document.querySelectorAll<HTMLElement>('[data-snap], .spec, .card, .contact')];
+    elements.forEach((el) => (el.style.minHeight = ''));
+    // Reverse document order, so children are sized before their parents.
+    elements.reverse().forEach((el) => {
+      // Boxes are 1px taller than a whole number of squares, so both borders sit on grid lines.
+      const border = el.matches('.spec, .card, .contact') ? 1 : 0;
+      const height = el.getBoundingClientRect().height;
+      el.style.minHeight = `${Math.ceil((height - border - 0.5) / CELL) * CELL + border}px`;
+    });
+  }
+
+  // Runs on first load and after every in-place page swap.
+  document.addEventListener('astro:page-load', () => {
+    snap();
+    document.fonts.ready.then(snap);
+  });
+  window.addEventListener('resize', snap);
+</script>

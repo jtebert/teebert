@@ -1,0 +1,28 @@
+---
+// Development process flowchart. There is deliberately no exit: both answers lead back to Build.
+// The two return loops are dashed and animated in the direction of travel.
+// Coordinates are pixels, with block edges on the 24px grid.
+---
+
+<figure class="diagram">
+  <svg viewBox="-0.5 -0.5 409 241" role="img" aria-label="Development process flowchart: an idea is built and checked. If it does not work, it is rebuilt as Rev B. If it does work, one more feature is added and it is built again.">
+    <g class="wires">
+      <path d="M72 96H114 M216 96H258" />
+      <path class="flow" d="M312 48V24H168V66" />
+      <path class="flow" d="M312 144V186" />
+      <path class="flow" d="M216 216H168V126" />
+    </g>
+    <path class="arrows" d="M120 96l-8-4v8z M264 96l-8-4v8z M168 72l-4-8h8z M312 192l-4-8h8z M168 120l-4 8h8z" />
+    <rect class="block" x="0" y="72" width="72" height="48" />
+    <text x="36" y="100">IDEA</text>
+    <rect class="block main" x="120" y="72" width="96" height="48" />
+    <text x="168" y="100">BUILD</text>
+    <path class="block" d="M312 48L360 96L312 144L264 96Z" />
+    <text x="312" y="100">WORKS?</text>
+    <rect class="block" x="216" y="192" width="192" height="48" />
+    <text class="small" x="312" y="220">ADD ONE MORE FEATURE</text>
+    <text x="240" y="15">NO · REV B</text>
+    <text x="332" y="172">YES</text>
+  </svg>
+  <figcaption class="label">Fig. 2 · Development process</figcaption>
+</figure>

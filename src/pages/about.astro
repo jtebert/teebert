@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import AboutDiagram from '../components/AboutDiagram.astro';
+import Email from '../components/Email.astro';
+import SpecTable from '../components/SpecTable.astro';
+import { capabilities } from '../site';
+---
+
+<Base title="About" description="About Teebert Industries, a family-run engineering workshop.">
+  <section class="page-intro rise" data-snap>
+    <div>
+      <p class="label accent">About</p>
+      <h1>Engineered <span>in-house.</span></h1>
+      <p class="lede">
+        Teebert Industries takes projects from sketch to deployment with the same team.
+      </p>
+    </div>
+    <AboutDiagram />
+  </section>
+
+  <section class="split" data-snap>
+    <div class="prose" data-snap>
+      <h3>Who we are</h3>
+      <p>
+        We spent our PhDs building useless robots, and our training spans mechanical engineering, computer science, bioengineering, and robotics. Now we apply those skills to creating useful projects and products.
+      </p>
+      <h3>How we work</h3>
+      <p>
+        We take a systems engineering approach: start with detailed discussions to define the problem, design the interfaces, then test it against the intent.
+      </p>
+      <h3>What we do</h3>
+      <p>
+        A single project might need a circuit board, a printed housing, firmware, and full-site integration. Working across those areas lets us treat design, fabrication, and software as one problem.
+      </p>
+      <h3>Why "Industries"?</h3>
+      <p>
+        Because good engineering deserves a proper name, and this one comes with a dinosaur. The operation is small. The attention to detail is not scaled down.
+      </p>
+      <h3>For vendors and suppliers</h3>
+      <p>
+        We source components, materials, and tools for our engineering work. Vendors and suppliers can reach us at <Email />.
+      </p>
+    </div>
+    <div class="stack">
+      <SpecTable title="Capabilities" rows={capabilities.map((c) => [c.code, c.title] as [string, string])} />
+    </div>
+  </section>
+</Base>

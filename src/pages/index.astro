@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import SpecTable from '../components/SpecTable.astro';
+import TrexDrawing from '../components/TrexDrawing.astro';
+import { capabilities } from '../site';
+
+const process = [
+  ['Identify', 'Define the problem, requirements, and constraints.'],
+  ['Design', 'Sketch, model, and actually read the datasheet.'],
+  ['Build', 'Fabricate, solder, wire, and write the code.'],
+  ['Iterate', 'Test, find what Rev A got wrong, and begin Rev B.'],
+];
+
+// Used for both the visible intro and the hidden description tag.
+const intro =
+  'Teebert Industries is a family-run engineering workshop. We create fully custom solutions: designing, prototyping, and building across electronics, software, and automation.';
+---
+
+<Base description={intro}>
+  <section class="hero" data-snap>
+    <div class="rise">
+      <p class="label accent">Family engineering workshop</p>
+      <h1>Small operation.<br /><span>Serious engineering.</span></h1>
+      <p class="lede">{intro}</p>
+      <p class="actions">
+        <a class="button primary" href="/contact/">Get in touch</a>
+        <a class="button" href="/about/">About us</a>
+      </p>
+    </div>
+    <TrexDrawing />
+  </section>
+
+  <SpecTable
+    title="General specifications"
+    rows={[
+      ['Organization', 'Family-run'],
+      ['Core approach', 'Systems engineering'],
+      ['Method', 'Design, build, iterate'],
+      ['Project backlog', 'Healthy'],
+    ]}
+  />
+
+  <section data-snap>
+    <h2 data-snap><span class="label accent">Section 01</span>Capabilities</h2>
+    <div class="cards">
+      {capabilities.map((item) => (
+        <article class:list={['card', { featured: item.featured }]}>
+          <div class="card-top">
+            <Icon name={item.icon} />
+            <span class="label">{item.code}</span>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          <ul class="tags">
+            {item.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section data-snap>
+    <h2 data-snap><span class="label accent">Section 02</span>Operating procedure</h2>
+    <ol class="steps">
+      {process.map(([title, text]) => (
+        <li data-snap>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
